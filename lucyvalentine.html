@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Lucy Gioche</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d62828;
+            --secondary-color: #ffadad;
+            --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            --glass-bg: rgba(255, 255, 255, 0.35); /* Slightly more opaque for readability */
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            background: var(--bg-gradient);
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- Background Floating Flowers Container --- */
+        #flower-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-flower {
+            position: absolute;
+            bottom: -150px;
+            opacity: 0.9;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(214, 40, 40, 0.2);
+            animation: floatUp linear forwards;
+            object-fit: cover;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- The Gift Card / Container --- */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 450px;
+            perspective: 1000px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
+        }
+
+        /* --- Cover State --- */
+        #gift-cover {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .gift-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .click-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.9);
+        }
+
+        /* --- Revealed Content State --- */
+        #gift-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            background: -webkit-linear-gradient(#d62828, #c9184a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #800f2f;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #590d22;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            background-color: #fff;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Animations --- */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .visible {
+            display: block !important;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="flower-container"></div>
+
+    <div class="card-container">
+        
+        <div id="gift-cover" class="glass-panel" onclick="openGift()">
+            <div class="gift-icon">🎁</div>
+            <div class="click-text">A Surprise for Lucy...</div>
+            <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.8;">(Click to open)</p>
+        </div>
+
+        <div id="gift-content" class="glass-panel">
+            <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=400&auto=format&fit=crop" alt="Us">
+            </div>
+            
+            <h1>Happy Valentine's Day</h1>
+            
+            <h2>Dearest Lucy Gioche,</h2>
+
+            <p>
+                Just like this storm of roses,<br>
+                my love for you is endless and overflowing.<br>
+                Thank you for being my everything.
+            </p>
+            
+            <p style="font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--primary-color);">
+                Forever Yours
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        const container = document.getElementById('flower-container');
+        
+        // ONLY the Red Flower URL
+        const redFlowerUrl = 'https://www.pngmart.com/files/1/Red-Rose-PNG-Transparent-Image.png';
+
+        // Function to create a single floating flower
+        function createFlower() {
+            const img = document.createElement('img');
+            img.src = redFlowerUrl;
+            img.classList.add('floating-flower');
+
+            // Randomize Size (Varied sizes for depth effect)
+            const size = Math.random() * 60 + 20; // 20px to 80px
+            img.style.width = `${size}px`;
+            img.style.height = `${size}px`;
+
+            // Randomize Position (0% to 100% of width)
+            img.style.left = Math.random() * 100 + 'vw';
+
+            // Randomize Speed (faster range for more movement: 4s to 9s)
+            const duration = Math.random() * 5 + 4;
+            img.style.animationDuration = `${duration}s`;
+
+            // Add blur to smaller flowers to create depth of field
+            if(size < 35) {
+                img.style.filter = "blur(2px)";
+                img.style.zIndex = "0"; // Behind larger ones
+            }
+
+            container.appendChild(img);
+
+            // Cleanup DOM
+            setTimeout(() => {
+                img.remove();
+            }, duration * 1000);
+        }
+
+        // --- Start the flower flow ---
+        // Reduced interval to 70ms (was 400ms) to create MANY more flowers
+        setInterval(createFlower, 70); 
+
+        // --- Interaction Logic ---
+        function openGift() {
+            const cover = document.getElementById('gift-cover');
+            const content = document.getElementById('gift-content');
+
+            // Fade out cover
+            cover.style.opacity = '0';
+            cover.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                cover.classList.add('hidden'); // Hide completely
+                
+                // Reveal Content
+                content.style.display = 'block';
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                    content.style.transform = 'translateY(0)';
+                    
+                    // Extra burst on open
+                    for(let i=0; i<30; i++) {
+                        setTimeout(createFlower, i * 50);
+                    }
+                }, 50);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
